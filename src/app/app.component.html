@@ -119,7 +119,7 @@
   <section class="work section-shell section-block" id="work" aria-labelledby="work-title">
     <div class="work-heading">
       <div>
-        <p class="eyebrow">02 / SELECTED WORK</p>
+        <p class="eyebrow">02 / SELECTED WORK WITH AI POWERED TOOLS</p>
         <h3 id="work-title">A few things<br><span>made with care.</span></h3>
       </div>
       <p class="work-note">A starting point for the projects, experiments, and ideas I would like to share.</p>
@@ -211,10 +211,105 @@
     <p class="project-hint"><span aria-hidden="true">✳</span> Replace these starter examples with your own shipped work.</p>
   </section>
 
+  <section class="work section-shell section-block" id="workwithoutai" aria-labelledby="work-title">
+    <div class="work-heading">
+      <div>
+        <p class="eyebrow">03 / SELECTED WORK WITHOUT AI POWERED TOOLS</p>
+        <h3 id="work-title">A few things<br><span>made with care.</span></h3>
+      </div>
+      <p class="work-note">A starting point for the projects, experiments, and ideas I would like to share.</p>
+    </div>
+
+    <ng-template #projectCard let-project>
+        <article class="project-card">
+          <div
+            class="project-visual"
+            [class.project-visual--one]="project.number === '01'"
+            [class.project-visual--two]="project.number === '02'"
+            [class.project-visual--three]="project.number === '03'">
+            <span class="project-number">{{ project.number }}</span>
+            @if (project.video) {
+              <!-- <video class="project-video" controls playsinline preload="none" [attr.aria-label]="project.title + ' project video'"> -->
+                <video class="project-video" controls playsinline preload="metadata" [attr.aria-label]="project.title + ' project video'">
+                <source [src]="project.video" type="video/mp4">
+                Your browser does not support embedded videos.
+              </video>
+            } @else {
+              <div class="project-art" aria-hidden="true">
+                <span class="project-art-shape"></span>
+                <span class="project-art-window">
+                  <span></span><span></span><span></span>
+                  <i></i><i></i><i></i>
+                </span>
+              </div>
+            }
+            <span class="project-category">{{ project.category }}</span>
+          </div>
+          <div class="project-copy">
+            <div class="project-title-row">
+              <h3>{{ project.title }}</h3>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>{{ project.description }}</p>
+            <div class="devtools">
+              <h4>Development Tools:</h4>
+              <ul class="project-tags" [attr.aria-label]="project.title + ' technologies'">
+              @for (tools of project.development_tools; track tools) {
+                <li>{{ tools }}</li>
+              }
+              </ul>
+            </div>
+            <!-- {{ project.development_tools.join(', ') }} -->
+            <ul class="project-tags" [attr.aria-label]="project.title + ' technologies'">
+              @for (tag of project.tags; track tag) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+            @if (project.link?.trim()) {
+              <a class="project-link" [href]="project.link" target="_blank" rel="noopener noreferrer">Live project link</a>
+            }
+          </div>
+        </article>
+    </ng-template>
+
+    @if (showselfVideoSlider) {
+      <div class="project-carousel" role="region" aria-label="Project videos">
+        <div class="project-carousel-controls">
+          <p aria-live="polite">
+            Showing {{ videoPageIndex * 3 + 1 }}–{{ videoPageIndex * 3 + videoPages[videoPageIndex].length }}
+            of {{ videoProjects.length }} videos
+          </p>
+          <div class="project-carousel-buttons">
+            <button type="button" aria-label="Previous videos" [disabled]="videoPageIndex === 0" (click)="showPreviousVideoPage()">←</button>
+            <button type="button" aria-label="Next videos" [disabled]="videoPageIndex === videoPages.length - 1" (click)="showNextVideoPage()">→</button>
+          </div>
+        </div>
+        <div class="project-carousel-viewport">
+          <div class="project-carousel-track" [style.transform]="'translateX(-' + videoPageIndex * 100 + '%)'">
+            @for (page of videoPages; track $index) {
+              <div class="project-carousel-page" [attr.aria-label]="'Video page ' + ($index + 1)">
+                @for (project of page; track project.number) {
+                  <ng-container [ngTemplateOutlet]="projectCard" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="project-grid">
+        @for (project of selfdevelopedprojects; track project.number) {
+          <ng-container [ngTemplateOutlet]="projectCard" [ngTemplateOutletContext]="{ $implicit: project }"></ng-container>
+        }
+      </div>
+    }
+    <p class="project-hint"><span aria-hidden="true">✳</span> Replace these starter examples with your own shipped work.</p>
+  </section>
+
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
     <div class="section-shell contact-inner">
       <div>
-        <p class="eyebrow">03 / YOUR NEXT GREAT HIRE?</p>
+        <p class="eyebrow">04 / YOUR NEXT GREAT HIRE?</p>
         <h2 id="contact-title">Let’s make<br><span>something matter.</span></h2>
       </div>
       <div class="emailformdiv">

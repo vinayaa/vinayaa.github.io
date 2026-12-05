@@ -199,6 +199,10 @@ p {
   line-height: 1.08;
 }
 
+#workwithoutai{
+  background: #eeefe7;
+}
+
 .hero h1 span,
 .section-intro h2 span,
 .skills-inner h2 span,
@@ -782,7 +786,7 @@ p {
 }
 
 .project-tags {
-  gap: 1px;
+  gap: 0px;
 }
 
 .project-tags li {

@@ -68,6 +68,30 @@ export class AppComponent {
     }
   ];
 
+  readonly selfdevelopedprojects = [
+    {
+      number: '01',
+      title: 'Email pattern check,Excel/Txt/json to pdf conversion,Audio Player',
+      category: 'PRODUCT DESIGN',
+      description: 'Check valid email pattern, convert Excel/Txt/json to pdf and play audio files in a loop with loop counter settings.',
+      video: 'assets/projects_videos/merged_3_withtitles.mp4',
+      development_tools: ['Sublime Text',],
+      tags: ['Django', 'Flask','Angular','Render & Netlify Deployment',],
+      link:'https://djangoaudioplayerweb.onrender.com/',
+    },
+    {
+      number: '02',
+      title: 'Investment details notebook with due date reminder mails',
+      category: 'PRODUCT DESIGN',
+      description: 'Create,update investment details and receive due date reminders via email ,before maturity date of investment.',
+      development_tools: ['AI-powered VS Code GitHub Copilot',],
+      video: 'assets/projects_videos/investmentnotebookvideo.mp4',
+      tags: ['Django', 'Docker', 'Redis','Celery', 'sqlite3',],
+      link:'',// Runs on local server, code available on GitHub
+    },
+    
+  ];
+
   videoPageIndex = 0;
 
   get videoProjects(): typeof this.projects {
@@ -77,6 +101,15 @@ export class AppComponent {
   get showVideoSlider(): boolean {
     return this.videoProjects.length > 3;
   }
+
+  get selfvideoProjects(): typeof this.selfdevelopedprojects {
+    return this.selfdevelopedprojects.filter((project) => project.video);
+  }
+
+  get showselfVideoSlider(): boolean {
+    return this.selfvideoProjects.length > 3;
+  }
+
 
   get videoPages(): (typeof this.projects[number])[][] {
     const pages: (typeof this.projects[number])[][] = [];
