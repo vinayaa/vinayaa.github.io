@@ -312,7 +312,7 @@ p {
   z-index: 1;
   width: min(350px, 83%);
   min-height: 270px;
-  padding: 23px 25px;
+  padding: 5px 25px;
   transform: rotate(-4deg);
   border: 1px solid #dce1d7;
   border-radius: 8px;
@@ -759,7 +759,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 35px;
+  height: 60px;
 }
 
 .project-title-row h3 {

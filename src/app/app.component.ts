@@ -71,13 +71,13 @@ export class AppComponent {
   readonly selfdevelopedprojects = [
     {
       number: '01',
-      title: 'Email pattern check,Excel/Txt/json to pdf conversion,Audio Player',
+      title: 'Valid email,password pattern check,Excel/Txt/Json to pdf conversion,Audio Player',
       category: 'PRODUCT DESIGN',
       description: 'Check valid email pattern, convert Excel/Txt/json to pdf and play audio files in a loop with loop counter settings.',
-      video: 'assets/projects_videos/merged_3_withtitles.mp4',
+      video: 'assets/projects_videos/django_flask_angular_emailcheck.mp4',
       development_tools: ['Sublime Text',],
       tags: ['Django', 'Flask','Angular','Render & Netlify Deployment',],
-      link:'https://djangoaudioplayerweb.onrender.com/',
+      link:'https://angular-media-player.netlify.app/',
     },
     {
       number: '02',
