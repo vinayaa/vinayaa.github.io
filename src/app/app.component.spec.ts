@@ -52,6 +52,22 @@ describe('AppComponent', () => {
     expect(fixture.nativeElement.querySelector('#email-form')).toBeNull();
   });
 
+  it('reveals the email address without opening an email app', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const emailButton = fixture.nativeElement.querySelector('.contact-icon') as HTMLButtonElement;
+    const emailAddress = fixture.nativeElement.querySelector('#contact-email-address') as HTMLElement;
+
+    expect(emailAddress.hidden).toBeTrue();
+    expect(emailButton.getAttribute('aria-expanded')).toBe('false');
+    emailButton.click();
+    fixture.detectChanges();
+
+    expect(emailAddress.hidden).toBeFalse();
+    expect(emailAddress.textContent).toContain('vinayasawant08@gmail.com');
+    expect(emailButton.getAttribute('aria-expanded')).toBe('true');
+  });
+
   it('submits the email form through EmailService', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();

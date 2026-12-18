@@ -429,8 +429,9 @@ p {
 }
 
 .section-block {
-  padding-top: 25px;
-  padding-bottom: 25px;
+  /* padding-top: 25px;
+  padding-bottom: 25px; */
+  padding: 25px 15px 25px 15px;/* clockwise top,right,bottom,left  */
 }
 
 .about {
@@ -521,7 +522,7 @@ p {
   margin: 0;
   padding: 0;
   list-style: none;
-  height:17px;
+  height:40px;
 }
 
 .skill-list li {
@@ -845,7 +846,8 @@ p {
   position: relative;
   z-index: 1;
   max-width: 390px;
-  padding-top: 25px;
+  padding-top: 0px;
+  height: 95px;
 }
 
 .contact-copy > p:first-child {
@@ -876,6 +878,48 @@ p {
   border: 0;
   cursor: pointer;
   font-family: inherit;
+  font-size: 13px;
+}
+
+.contact-actions {
+  align-items: center;
+}
+
+.contact-icon {
+  display: inline-grid;
+  width: 49px;
+  height: 49px;
+  flex: 0 0 49px;
+  place-items: center;
+  border: 1px solid #4f5c53;
+  border-radius: 4px;
+  padding: 0;
+  background: transparent;
+  color: #f6f6f0;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.contact-icon:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  background: #29312d;
+  color: var(--green);
+}
+
+.contact-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-email {
+  margin: 12px 0 0;
+  color: #f6f6f0;
   font-size: 13px;
 }
 

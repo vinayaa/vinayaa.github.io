@@ -14,6 +14,7 @@ export class AppComponent {
 
   menuOpen = false;
   emailFormOpen = false;
+  emailAddressVisible = false;
   emailSubmissionStatus: 'idle' | 'submitting' | 'success' | 'error' = 'idle';
 
   readonly skills = [
@@ -81,13 +82,13 @@ export class AppComponent {
     },
     {
       number: '02',
-      title: 'Investment details notebook with due date reminder mails',
+      title: 'Multiple choice questions with answer validation and score calculation',
       category: 'PRODUCT DESIGN',
-      description: 'Create,update investment details and receive due date reminders via email ,before maturity date of investment.',
-      development_tools: ['AI-powered VS Code GitHub Copilot',],
-      video: 'assets/projects_videos/investmentnotebookvideo.mp4',
-      tags: ['Django', 'Docker', 'Redis','Celery', 'sqlite3',],
-      link:'',// Runs on local server, code available on GitHub
+      description: 'Multiple choice questions with answer validation and score calculation.Download test questions in json format.',
+      development_tools: ['Sublime Text',],
+      video: 'assets/projects_videos/angulardjangomcq.mp4',
+      tags: ['Django', 'Angular', 'sqlite3','PythonAnywhere & Netlify Deployment',],
+      link:'https://angularmcq.netlify.app/public/home',
     },
     
   ];
